@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Jogo do Número Secreto</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+
+        .caixa {
+            max-width: 420px;
+            margin: 0 auto;
+            background-color: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        p {
+            margin: 4px 0;
+        }
+
+        input[type="number"],
+        input[type="text"] {
+            padding: 8px;
+            width: 80%;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            margin: 4px;
+            font-weight: bold;
+        }
+
+        .botao-chutar {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .botao-reset {
+            background-color: #f44336;
+            color: white;
+        }
+
+        #mensagem {
+            margin-top: 10px;
+            min-height: 40px;
+        }
+
+        #palpites {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-top: 8px;
+        }
+
+        .assinatura {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #b39ddb;
+        }
+
+        .destaque {
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Jogo do Número Secreto</h1>
+
+    <div class="caixa">
+        <p><strong>Regras:</strong></p>
+        <p>Eu escolhi um número secreto entre 1 e 100.</p>
+        <p>Você tem <span class="destaque">5 tentativas</span> para adivinhar.</p>
+        <p>Eu vou dizer se seu palpite é <span class="destaque">MAIOR</span> ou <span class="destaque">MENOR</span> que o número secreto.</p>
+
+        <br>
+
+        <input id="nomeJogador" type="text" placeholder="Digite seu nome">
+        <br>
+
+        <input id="palpite" type="number" placeholder="Digite seu palpite">
+        <br>
+
+        <button class="botao-chutar" onclick="chutar()">Chutar</button>
+        <button class="botao-reset" onclick="resetarJogo()">Reiniciar</button>
+
+        <div id="mensagem"></div>
+        <div id="palpites"></div>
+    </div>
+
+    <div class="assinatura">
+        Jogo desenvolvido por:<br>
+        <strong>Letícia Francine Moraes - 3°1</strong>
+    </div>
+
+    <script>
+        const numeroSecreto = 27;
+        const maxTentativas = 5;
+
+        let tentativas = 0;
+        let listaPalpites = [];
+        let jogoEncerrado = false;
+
+        function chutar() {
+            if (jogoEncerrado) {
+                return;
+            }
+
+            const nome = document.getElementById("nomeJogador").value || "Jogador";
+            const campoPalpite = document.getElementById("palpite");
+            const mensagem = document.getElementById("mensagem");
+            const areaPalpites = document.getElementById("palpites");
+
+            const valor = Number(campoPalpite.value);
+
+            if (!valor) {
+                mensagem.innerHTML = "Digite um número válido!";
+                mensagem.style.color = "#ffeb3b";
+                return;
+            }
+
+            tentativas++;
+            listaPalpites.push(valor);
+
+            if (valor === numeroSecreto) {
+                mensagem.innerHTML = "Parabéns, " + nome + "! Você acertou o número secreto! 🎉<br>" +
+                                     "Você precisou de " + tentativas + " tentativa(s).";
+                mensagem.style.color = "#4CAF50";
+                jogoEncerrado = true;
+            } else if (tentativas >= maxTentativas) {
+                mensagem.innerHTML = "Suas tentativas acabaram, " + nome + ". Você NÃO acertou. 😢<br>" +
+                                     "O número secreto era: " + numeroSecreto + ".";
+                mensagem.style.color = "#f44336";
+                jogoEncerrado = true;
+            } else if (valor > numeroSecreto) {
+                mensagem.innerHTML = "Seu palpite foi MAIOR que o número secreto.";
+                mensagem.style.color = "#ffeb3b";
+            } else {
+                mensagem.innerHTML = "Seu palpite foi MENOR que o número secreto.";
+                mensagem.style.color = "#ffeb3b";
+            }
+
+            areaPalpites.innerHTML = "Palpites até agora: " + listaPalpites.join(", ");
+            campoPalpite.value = "";
+            campoPalpite.focus();
+        }
+
+        function resetarJogo() {
+            tentativas = 0;
+            listaPalpites = [];
+            jogoEncerrado = false;
+
+            document.getElementById("palpite").value = "";
+            document.getElementById("mensagem").innerHTML = "";
+            document.getElementById("palpites").innerHTML = "";
+        }
+    </script>
+</body>
+</html>
